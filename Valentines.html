@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Across the Miles ❤️ | For You</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e6f7ff 0%, #f0f9ff 100%);
+            color: #4a5568;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Valentine Proposal Page */
+        #valentine-proposal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 1000;
+            padding: 20px;
+            transition: opacity 1s ease;
+        }
+        
+        .proposal-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 650px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            animation: float 4s ease-in-out infinite;
+            border: 3px solid #e9d8fd;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0.5deg); }
+            50% { transform: translateY(-15px) rotate(-0.5deg); }
+        }
+        
+        .proposal-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.8rem;
+            color: #6b46c1;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .proposal-question {
+            font-size: 2rem;
+            color: #553c9a;
+            margin-bottom: 40px;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+        
+        .distance-note {
+            font-size: 1.1rem;
+            color: #718096;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        
+        .proposal-heart {
+            font-size: 4.5rem;
+            color: #ed64a6;
+            margin: 25px 0;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.2); }
+            10% { transform: scale(1.1); }
+            15% { transform: scale(1.3); }
+            50% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .proposal-btn {
+            padding: 18px 45px;
+            font-size: 1.7rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            min-width: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(to right, #68d391, #48bb78);
+            color: white;
+        }
+        
+        .yes-btn:hover {
+            background: linear-gradient(to right, #48bb78, #68d391);
+            transform: scale(1.08);
+            box-shadow: 0 12px 25px rgba(72, 187, 120, 0.3);
+        }
+        
+        .no-btn {
+            background: linear-gradient(to right, #fc8181, #f56565);
+            color: white;
+            position: relative;
+        }
+        
+        /* Make NO button move away when hovered */
+        .no-btn:hover {
+            transform: translateX(calc(100vw - 100%));
+            transition: transform 0.6s ease;
+        }
+        
+        .proposal-message {
+            font-size: 1.4rem;
+            color: #6b46c1;
+            margin-top: 30px;
+            font-style: italic;
+            display: none;
+            font-weight: 500;
+        }
+        
+        /* Main Website */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            display: none;
+        }
+        
+        .hearts-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(237, 100, 166, 0.25);
+            font-size: 18px;
+            animation: fall 12s linear infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Music Player Styles */
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border: 2px solid #e9d8fd;
+            display: none;
+            animation: slideIn 0.5s ease-out;
+            max-width: 300px;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .music-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .music-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            color: #6b46c1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .music-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .music-btn {
+            background: linear-gradient(to right, #a78bfa, #8b5cf6);
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(167, 139, 250, 0.3);
+        }
+        
+        .volume-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .volume-slider {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 6px;
+            background: linear-gradient(to right, #a78bfa, #8b5cf6);
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #6b46c1;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .song-info {
+            font-size: 0.9rem;
+            color: #718096;
+            text-align: center;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        .now-playing {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(167, 139, 250, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .now-playing i {
+            color: #ed64a6;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            color: #6b46c1;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .distance-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            color: #718096;
+            font-size: 1.1rem;
+        }
+        
+        .distance-header i {
+            color: #ed64a6;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #553c9a;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .welcome-message {
+            font-size: 1.1rem;
+            color: #718096;
+            max-width: 700px;
+            margin: 20px auto 0;
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 15px 20px;
+            border-radius: 15px;
+            border-left: 4px solid #a78bfa;
+            font-style: italic;
+            border: 2px solid #e9d8fd;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 2px solid #e9d8fd;
+        }
+        
+        .nav-btn {
+            padding: 12px 25px;
+            background: linear-gradient(to right, #a78bfa, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(167, 139, 250, 0.25);
+            font-size: 1.05rem;
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: linear-gradient(to right, #8b5cf6, #a78bfa);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(167, 139, 250, 0.3);
+        }
+        
+        .section {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            padding: 40px 35px;
+            margin: 25px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            animation: fadeIn 0.8s ease-out;
+            border: 2px solid #e9d8fd;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.6rem;
+            color: #6b46c1;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 35px;
+            font-size: 1.1rem;
+            font-style: italic;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .letter-content {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 25px;
+            background-color: #faf5ff;
+            border-radius: 15px;
+            border-left: 5px solid #a78bfa;
+            box-shadow: inset 0 0 20px rgba(167, 139, 250, 0.1);
+        }
+        
+        .letter-content p {
+            margin-bottom: 25px;
+        }
+        
+        .letter-content .highlight {
+            background-color: rgba(237, 100, 166, 0.1);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: 500;
+            color: #6b46c1;
+        }
+        
+        .ld-moment {
+            background-color: #f0e7ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 4px solid #d6bcfa;
+            font-style: italic;
+            color: #553c9a;
+            position: relative;
+            padding-left: 60px;
+        }
+        
+        .ld-moment:before {
+            content: '"';
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #a78bfa;
+            position: absolute;
+            left: 15px;
+            top: 5px;
+            opacity: 0.7;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            text-align: right;
+            margin-top: 40px;
+            color: #6b46c1;
+            line-height: 1.4;
+        }
+        
+        .memory-item {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #d6bcfa;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .memory-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        
+        .memory-item:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, #a78bfa, #ed64a6);
+        }
+        
+        .memory-date {
+            font-weight: 600;
+            color: #8b5cf6;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+        }
+        
+        .memory-date i {
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .memory-content {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .memory-content .memory-detail {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .memory-emoji {
+            font-size: 1.3rem;
+            margin-right: 12px;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            color: #718096;
+            font-size: 1.1rem;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            border-top: 3px solid #e9d8fd;
+        }
+        
+        .footer-heart {
+            color: #ed64a6;
+            animation: heartbeat 1.5s infinite;
+            margin: 0 5px;
+        }
+        
+        .footer-note {
+            margin-top: 15px;
+            font-style: italic;
+            font-size: 1rem;
+            color: #718096;
+        }
+        
+        /* Music Toggle Button */
+        .music-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a78bfa, #ed64a6);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(167, 139, 250, 0.4);
+            z-index: 99;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(167, 139, 250, 0.5);
+        }
+        
+        .music-toggle.pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @media (max-width: 768px) {
+            .proposal-title { font-size: 2.8rem; }
+            .proposal-question { font-size: 1.6rem; }
+            .proposal-btn { padding: 15px 30px; font-size: 1.4rem; min-width: 150px; }
+            .buttons-container { gap: 20px; }
+            h1 { font-size: 2.4rem; }
+            h2 { font-size: 2.1rem; }
+            .section { padding: 25px 20px; }
+            .letter-content { padding: 20px; font-size: 1.1rem; }
+            .signature { font-size: 1.9rem; }
+            .memory-item { padding: 20px; }
+            nav { flex-direction: column; align-items: center; }
+            .nav-btn { width: 100%; max-width: 280px; }
+            .welcome-message { font-size: 1rem; padding: 12px; }
+            .music-player {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                max-width: none;
+            }
+            .music-toggle {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Valentine Proposal Page -->
+    <div id="valentine-proposal">
+        <div class="proposal-container">
+            <h1 class="proposal-title">Across the Miles</h1>
+            
+            <div class="proposal-heart">❤️</div>
+            
+            <p class="proposal-question">Will you be my Valentine?</p>
+            
+            <p class="distance-note">Even though there are [insert your distance] miles between us</p>
+            
+            <div class="buttons-container">
+                <button class="proposal-btn yes-btn" id="yesBtn">
+                    <i class="fas fa-heart"></i> YES!
+                </button>
+                <button class="proposal-btn no-btn" id="noBtn">
+                    <i class="fas fa-times"></i> No
+                </button>
+            </div>
+            
+            <p class="proposal-message" id="proposalMessage">
+                Distance means so little when someone means so much ❤️
+            </p>
+        </div>
+    </div>
+    
+    <!-- Main Website Content -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Music Player -->
+    <div class="music-player" id="musicPlayer">
+        <div class="music-header">
+            <div class="music-title">
+                <i class="fas fa-music"></i>
+                Our Song
+            </div>
+            <button class="music-btn" id="closeMusic">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="now-playing">
+            <i class="fas fa-volume-up"></i>
+            <span id="currentSong">Can't Help Falling In Love</span>
+        </div>
+        
+        <div class="music-controls">
+            <button class="music-btn" id="prevBtn">
+                <i class="fas fa-step-backward"></i>
+            </button>
+            <button class="music-btn" id="playPauseBtn">
+                <i class="fas fa-play" id="playIcon"></i>
+            </button>
+            <button class="music-btn" id="nextBtn">
+                <i class="fas fa-step-forward"></i>
+            </button>
+        </div>
+        
+        <div class="volume-container">
+            <i class="fas fa-volume-down" style="color: #6b46c1;"></i>
+            <input type="range" min="0" max="1" step="0.01" value="0.5" class="volume-slider" id="volumeSlider">
+            <i class="fas fa-volume-up" style="color: #6b46c1;"></i>
+        </div>
+        
+        <div class="song-info">
+            "Our love soundtrack across the distance"
+        </div>
+    </div>
+    
+    <!-- Music Toggle Button -->
+    <button class="music-toggle" id="musicToggle">
+        <i class="fas fa-music"></i>
+    </button>
+    
+    <div class="container" id="mainWebsite">
+        <!-- Header -->
+        <header>
+            <h1>For You, My Love ❤️</h1>
+            <div class="distance-header">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Currently <span id="distanceDisplay">[insert distance] miles</span> apart, but always close at heart</span>
+                <i class="fas fa-heart"></i>
+            </div>
+            <p class="subtitle">A love letter from across the distance</p>
+            <div class="welcome-message">
+                <i class="fas fa-paper-plane" style="color: #a78bfa; margin-right: 8px;"></i>
+                Even though I can't be there to give you a real hug today, I hope this digital one wraps around you instead.
+            </div>
+        </header>
+        
+        <!-- Navigation -->
+        <nav>
+            <button class="nav-btn active" data-section="letter">Love Letter</button>
+            <button class="nav-btn" data-section="memories">Distance Memories</button>
+        </nav>
+        
+        <!-- Long Distance Love Letter -->
+        <section id="letter" class="section active">
+            <h2>My Dearest One,</h2>
+            <p class="section-subtitle">The miles between us can't stop what I feel</p>
+            
+            <div class="letter-content">
+                <p>My Love,</p>
+                
+                <p>It's [current time] here, and I'm sitting here thinking about what time it is where you are. I just looked at my phone to check if you've texted, even though I know you're probably sleeping. I do that a lot, you know. Check my phone. Wish I could reach through it and hug you.</p>
+                
+                <p>You know what's wild? Even with all these miles between us, I feel closer to you than I have to people who lived in the same city. We talk about literally everything - the big stuff, the small stuff, the "I saw a cute dog today" stuff. And I love that. I love that our connection isn't just about physical proximity.</p>
+                
+                <p>I'm not going to lie and say this is easy. It's not. But you know what? You're worth every moment of this. You're worth building something that can survive airports and missed calls and time differences. And I wouldn't choose anyone else to build it with.</p>
+                
+                <div class="ld-moment">
+                    This isn't just "long distance." This is me choosing you, every single day, regardless of geography. And I wouldn't have it any other way.
+                </div>
+                
+                <p>So on this Valentine's Day, even though I can't hold your hand or bring you flowers in person, please know this: <span class="highlight">You are loved.</span> Deeply, completely, endlessly loved. From right here, all the way to where you are.</p>
+                
+                <p>I can't wait for the day when "goodbye" becomes "see you tonight." Until then, I'll be here, waiting for you across any distance.</p>
+                
+                <div class="signature">
+                    Always yours, across any distance,<br>
+                    <span id="yourName">[Your Name]</span>
+                    <div style="font-size: 1.5rem; margin-top: 5px; color: #718096;">
+                        P.S. Your voice is still my favorite sound.
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Distance Memories -->
+        <section id="memories" class="section">
+            <h2>Our Distance Diary</h2>
+            <p class="section-subtitle">The little things that keep us connected</p>
+            
+            <div class="memory-item">
+                <div class="memory-date">
+                    <i class="fas fa-heart"></i> Things That Make This Worth It
+                </div>
+                <div class="memory-content">
+                    <div class="memory-detail">
+                        <span class="memory-emoji">📱</span> 
+                        When I hear your voice after a long day and everything feels better
+                    </div>
+                    <div class="memory-detail">
+                        <span class="memory-emoji">💭</span> 
+                        Knowing that no matter where we are, you're thinking of me too
+                    </div>
+                    <div class="memory-detail">
+                        <span class="memory-emoji">🎵</span> 
+                        When we listen to the same song at the same time, feeling connected
+                    </div>
+                </div>
+            </div>
+            
+            <div class="memory-item">
+                <div class="memory-date">
+                    <i class="fas fa-phone-alt"></i> Our Call Traditions
+                </div>
+                <div class="memory-content">
+                    <div class="memory-detail">
+                        <span class="memory-emoji">🌙</span> 
+                        Those late-night calls where we talk about everything and nothing
+                    </div>
+                    <div class="memory-detail">
+                        <span class="memory-emoji">🎶</span> 
+                        Sharing songs that remind us of each other during calls
+                    </div>
+                </div>
+            </div>
+            
+            <div class="memory-item">
+                <div class="memory-date">
+                    <i class="fas fa-plane"></i> Reunion Moments
+                </div>
+                <div class="memory-content">
+                    <div class="memory-detail">
+                        <span class="memory-emoji">🗓️</span> 
+                        Crossing off days on the calendar until I see you next
+                    </div>
+                    <div class="memory-detail">
+                        <span class="memory-emoji">🎧</span> 
+                        Creating playlists for our next reunion
+                    </div>
+                </div>
+            </div>
+            
+            <div class="memory-item">
+                <div class="memory-date">
+                    <i class="fas fa-infinity"></i> What The Distance Has Taught Us
+                </div>
+                <div class="memory-content">
+                    <div class="memory-detail">
+                        <span class="memory-emoji">💪</span> 
+                        Our relationship is stronger than any mileage
+                    </div>
+                    <div class="memory-detail">
+                        <span class="memory-emoji">🗣️</span> 
+                        We've learned to really listen to each other's voices
+                    </div>
+                    <div class="memory-detail">
+                        <span class="memory-emoji">🎯</span> 
+                        Every moment together is precious and intentional
+                    </div>
+                    <div class="memory-detail">
+                        <span class="memory-emoji">🎵</span> 
+                        Music connects us even when we're miles apart
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer>
+            <p>Made with <span class="footer-heart">❤️</span> from <span id="yourLocation">[Your City]</span> to <span id="theirLocation">[Their City]</span></p>
+            <p class="footer-note">
+                <i class="fas fa-paper-plane" style="color: #a78bfa; margin-right: 5px;"></i>
+                Distance is just a test to see how far love can travel
+            </p>
+            <p class="footer-note" style="margin-top: 10px;">
+                <i class="fas fa-music" style="color: #a78bfa; margin-right: 5px;"></i>
+                Turn on the music for the full romantic experience!
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Create falling hearts
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartCount = 20;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                
+                // Random position and animation delay
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 10 + 's';
+                heart.style.fontSize = (Math.random() * 15 + 12) + 'px';
+                
+                container.appendChild(heart);
+            }
+        }
+        
+        // Music Player Functionality
+        let currentSongIndex = 0;
+        let isPlaying = false;
+        let audioPlayer = null;
+        
+        // Romantic song playlist
+        const songPlaylist = [
+            {
+                title: "Can't Help Falling In Love",
+                artist: "Elvis Presley",
+                url: "https://assets.codepen.io/1468070/Elvis+Presley+-+Cant+Help+Falling+In+Love+(Audio).mp3"
+            },
+            {
+                title: "Perfect",
+                artist: "Ed Sheeran",
+                url: "https://assets.codepen.io/1468070/Ed+Sheeran+-+Perfect+(Official+Music+Video).mp3"
+            },
+            {
+                title: "All of Me",
+                artist: "John Legend",
+                url: "https://assets.codepen.io/1468070/John+Legend+-+All+Of+Me+(Official+Video).mp3"
+            },
+            {
+                title: "You Are The Reason",
+                artist: "Calum Scott",
+                url: "https://assets.codepen.io/1468070/Calum+Scott+-+You+Are+The+Reason+(Official+Video).mp3"
+            },
+            {
+                title: "I Will Always Love You",
+                artist: "Whitney Houston",
+                url: "https://assets.codepen.io/1468070/Whitney+Houston+-+I+Will+Always+Love+You+(Official+4K+Video).mp3"
+            }
+        ];
+        
+        // Initialize music player
+        function initializeMusicPlayer() {
+            audioPlayer = new Audio();
+            audioPlayer.src = songPlaylist[currentSongIndex].url;
+            audioPlayer.volume = 0.5;
+            audioPlayer.loop = false;
+            
+            // Update song info
+            updateSongInfo();
+            
+            // Setup event listeners for music player
+            document.getElementById('playPauseBtn').addEventListener('click', togglePlayPause);
+            document.getElementById('prevBtn').addEventListener('click', playPreviousSong);
+            document.getElementById('nextBtn').addEventListener('click', playNextSong);
+            document.getElementById('volumeSlider').addEventListener('input', updateVolume);
+            document.getElementById('closeMusic').addEventListener('click', closeMusicPlayer);
+            document.getElementById('musicToggle').addEventListener('click', toggleMusicPlayer);
+            
+            // When song ends, play next one
+            audioPlayer.addEventListener('ended', playNextSong);
+        }
+        
+        function updateSongInfo() {
+            const currentSong = songPlaylist[currentSongIndex];
+            document.getElementById('currentSong').textContent = `${currentSong.title} - ${currentSong.artist}`;
+        }
+        
+        function togglePlayPause() {
+            const playIcon = document.getElementById('playIcon');
+            
+            if (!audioPlayer.src) {
+                initializeMusicPlayer();
+            }
+            
+            if (isPlaying) {
+                audioPlayer.pause();
+                playIcon.classList.remove('fa-pause');
+                playIcon.classList.add('fa-play');
+                document.getElementById('musicToggle').classList.remove('pulse');
+            } else {
+                audioPlayer.play().then(() => {
+                    playIcon.classList.remove('fa-play');
+                    playIcon.classList.add('fa-pause');
+                    document.getElementById('musicToggle').classList.add('pulse');
+                }).catch(error => {
+                    console.log("Autoplay prevented:", error);
+                    // Show a message to user
+                    alert("Click the music button again to start playing. Browsers require user interaction for audio.");
+                });
+            }
+            isPlaying = !isPlaying;
+        }
+        
+        function playPreviousSong() {
+            currentSongIndex--;
+            if (currentSongIndex < 0) {
+                currentSongIndex = songPlaylist.length - 1;
+            }
+            
+            audioPlayer.src = songPlaylist[currentSongIndex].url;
+            updateSongInfo();
+            
+            if (isPlaying) {
+                audioPlayer.play();
+            }
+        }
+        
+        function playNextSong() {
+            currentSongIndex++;
+            if (currentSongIndex >= songPlaylist.length) {
+                currentSongIndex = 0;
+            }
+            
+            audioPlayer.src = songPlaylist[currentSongIndex].url;
+            updateSongInfo();
+            
+            if (isPlaying) {
+                audioPlayer.play();
+            }
+        }
+        
+        function updateVolume() {
+            const volume = document.getElementById('volumeSlider').value;
+            audioPlayer.volume = volume;
+        }
+        
+        function toggleMusicPlayer() {
+            const musicPlayer = document.getElementById('musicPlayer');
+            const musicToggle = document.getElementById('musicToggle');
+            
+            if (musicPlayer.style.display === 'block') {
+                musicPlayer.style.display = 'none';
+                musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+            } else {
+                musicPlayer.style.display = 'block';
+                musicToggle.innerHTML = '<i class="fas fa-times"></i>';
+                
+                // Start playing automatically when opening the player
+                if (!isPlaying) {
+                    setTimeout(() => {
+                        togglePlayPause();
+                    }, 300);
+                }
+            }
+        }
+        
+        function closeMusicPlayer() {
+            document.getElementById('musicPlayer').style.display = 'none';
+            document.getElementById('musicToggle').innerHTML = '<i class="fas fa-music"></i>';
+        }
+        
+        // Valentine proposal page functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const proposalPage = document.getElementById('valentine-proposal');
+            const mainWebsite = document.getElementById('mainWebsite');
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const proposalMessage = document.getElementById('proposalMessage');
+            
+            let yesClicked = false;
+            
+            // Customize distance before showing
+            setTimeout(() => {
+                const distance = prompt("How many miles/kilometers are between you two? (e.g., '250 miles', '400 km')", "250 miles");
+                if (distance && distance.trim() !== "") {
+                    document.querySelector('.distance-note').textContent = 
+                        `Even though there are ${distance} between us`;
+                    document.getElementById('distanceDisplay').textContent = distance;
+                }
+            }, 500);
+            
+            // YES button clicked
+            yesBtn.addEventListener('click', function() {
+                if (!yesClicked) {
+                    yesClicked = true;
+                    
+                    proposalMessage.style.display = 'block';
+                    this.innerHTML = '<i class="fas fa-heart"></i> Distance can\'t stop us! <i class="fas fa-heart"></i>';
+                    this.style.animation = 'heartbeat 0.8s infinite';
+                    
+                    // Create heart explosion
+                    createHeartExplosion();
+                    
+                    setTimeout(() => {
+                        proposalPage.style.opacity = '0';
+                        
+                        setTimeout(() => {
+                            proposalPage.style.display = 'none';
+                            mainWebsite.style.display = 'block';
+                            
+                            createHearts();
+                            setupNavigation();
+                            personalizeWebsite();
+                            initializeMusicPlayer();
+                            
+                            // Show music suggestion after a delay
+                            setTimeout(() => {
+                                document.getElementById('musicToggle').classList.add('pulse');
+                                setTimeout(() => {
+                                    document.getElementById('musicToggle').classList.remove('pulse');
+                                }, 3000);
+                            }, 2000);
+                        }, 1000);
+                    }, 2000);
+                }
+            });
+            
+            // NO button hover effect
+            noBtn.addEventListener('mouseover', function() {
+                if (!yesClicked) {
+                    const maxX = window.innerWidth - this.offsetWidth;
+                    const maxY = window.innerHeight - this.offsetHeight;
+                    
+                    const randomX = Math.random() * maxX;
+                    const randomY = Math.random() * maxY;
+                    
+                    this.style.position = 'fixed';
+                    this.style.left = randomX + 'px';
+                    this.style.top = randomY + 'px';
+                    this.style.transition = 'all 0.6s ease';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="fas fa-heart"></i> Are you sure?';
+                        this.style.background = 'linear-gradient(to right, #f6ad55, #ed8936)';
+                    }, 300);
+                }
+            });
+            
+            // NO button click
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                if (!yesClicked) {
+                    const maxX = window.innerWidth - this.offsetWidth;
+                    const maxY = window.innerHeight - this.offsetHeight;
+                    
+                    const randomX = Math.random() * maxX;
+                    const randomY = Math.random() * maxY;
+                    
+                    this.style.left = randomX + 'px';
+                    this.style.top = randomY + 'px';
+                    
+                    this.innerHTML = 'Love knows no distance! ❤️';
+                    this.style.background = 'linear-gradient(to right, #f6ad55, #ed8936)';
+                    
+                    proposalMessage.textContent = "Our love can cross any distance...";
+                    proposalMessage.style.display = 'block';
+                    
+                    yesBtn.style.transform = 'scale(1.15)';
+                    yesBtn.innerHTML = '<i class="fas fa-heart"></i> Say YES across the miles!';
+                    yesBtn.style.boxShadow = '0 15px 30px rgba(72, 187, 120, 0.4)';
+                    
+                    setTimeout(() => {
+                        yesBtn.style.transform = 'scale(1.08)';
+                        yesBtn.style.boxShadow = '0 12px 25px rgba(0,0,0,0.15)';
+                    }, 500);
+                }
+            });
+            
+            // Navigation for main website
+            function setupNavigation() {
+                const navButtons = document.querySelectorAll('.nav-btn');
+                const sections = document.querySelectorAll('.section');
+                
+                navButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const targetSection = this.getAttribute('data-section');
+                        
+                        navButtons.forEach(btn => btn.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        sections.forEach(section => {
+                            section.classList.remove('active');
+                            if (section.id === targetSection) {
+                                section.classList.add('active');
+                            }
+                        });
+                    });
+                });
+            }
+            
+            // Personalize the website
+            function personalizeWebsite() {
+                const yourName = document.getElementById('yourName');
+                
+                setTimeout(() => {
+                    const userName = prompt("What's your name? (This will sign the letter)", "");
+                    if (userName && userName.trim() !== "") {
+                        yourName.textContent = userName;
+                    }
+                    
+                    // Ask for locations
+                    const yourCity = prompt("What city are you in?", "");
+                    const theirCity = prompt("What city are they in?", "");
+                    
+                    if (yourCity && yourCity.trim() !== "") {
+                        document.getElementById('yourLocation').textContent = yourCity;
+                    }
+                    if (theirCity && theirCity.trim() !== "") {
+                        document.getElementById('theirLocation').textContent = theirCity;
+                    }
+                    
+                    // Ask for a special song
+                    const specialSong = prompt("Is there a special song that reminds you of them? (Optional)", "");
+                    if (specialSong && specialSong.trim() !== "") {
+                        // Add the special song to the playlist
+                        songPlaylist.unshift({
+                            title: specialSong,
+                            artist: "Your Special Song",
+                            url: "" // This would be a placeholder
+                        });
+                        currentSongIndex = 0;
+                        updateSongInfo();
+                        document.getElementById('currentSong').textContent = `${specialSong} (Our Song)`;
+                    }
+                }, 1000);
+                
+                // Add current time to letter
+                const now = new Date();
+                const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                const letterContent = document.querySelector('.letter-content p:nth-child(2)');
+                if (letterContent) {
+                    letterContent.innerHTML = letterContent.innerHTML.replace('[current time]', timeString);
+                }
+            }
+            
+            // Heart explosion effect
+            function createHeartExplosion() {
+                const colors = ['#a78bfa', '#8b5cf6', '#ed64a6', '#68d391', '#fbb6ce'];
+                const heartCount = 30;
+                
+                for (let i = 0; i < heartCount; i++) {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    heart.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                    heart.style.left = '50%';
+                    heart.style.top = '50%';
+                    heart.style.zIndex = '9999';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.opacity = '0.9';
+                    heart.style.transform = 'translate(-50%, -50%)';
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Animate heart explosion
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = 2 + Math.random() * 3;
+                    const vx = Math.cos(angle) * velocity;
+                    const vy = Math.sin(angle) * velocity;
+                    
+                    let x = 50;
+                    let y = 50;
+                    const animation = setInterval(() => {
+                        x += vx;
+                        y += vy;
+                        heart.style.left = x + '%';
+                        heart.style.top = y + '%';
+                        heart.style.opacity = parseFloat(heart.style.opacity) - 0.02;
+                        
+                        if (parseFloat(heart.style.opacity) <= 0) {
+                            clearInterval(animation);
+                            heart.remove();
+                        }
+                    }, 30);
+                }
+            }
+            
+            createHearts();
+        });
+    </script>
+</body>
+</html>
